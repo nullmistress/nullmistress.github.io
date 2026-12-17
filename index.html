@@ -182,6 +182,28 @@
             border-bottom-color: var(--text-bright);
         }
 
+        #price-love {
+            display: inline-block;
+            transition: color 0.2s ease;
+        }
+
+        @keyframes loveFlicker {
+            0%   { color: var(--text-dim); opacity: 1; }
+            12%  { color: #8f1624; opacity: 0.2; }
+            22%  { color: #a61c2b; opacity: 1; }
+            34%  { color: var(--text-dim); opacity: 0.15; }
+            48%  { color: #8f1624; opacity: 1; }
+            60%  { color: #8f1624; opacity: 0.25; }
+            74%  { color: #a61c2b; opacity: 1; }
+            86%  { color: var(--text-dim); opacity: 0.35; }
+            100% { color: #8f1624; opacity: 1; }
+        }
+
+        #price-love.is-burgundy {
+            color: #8f1624;
+            animation: loveFlicker 0.95s steps(1, end) forwards;
+        }
+
         .grid-layout {
             display: grid;
             grid-template-columns: 460px 1fr;
@@ -305,26 +327,87 @@
             max-width: 100%;
             height: auto;
             border: 1px solid var(--border);
-            margin: 24px 0 32px 0;
+            margin: 24px 0 24px 0;
             filter: invert(1);
             transition: filter 0.35s ease;
+            display: block;
+            user-select: none;
         }
 
         .cover-img:hover {
             filter: invert(0);
         }
 
-        h2 {
+        .btn-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1 1 auto;
             font-family: var(--mono-font);
-            color: #7a7a7a;
-            font-size: 0.78rem;
-            font-weight: 500;
-            letter-spacing: 2px;
+            font-size: 11px;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
-            margin-top: 40px;
-            margin-bottom: 20px;
-            padding-bottom: 6px;
-            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            padding: 14px 20px;
+            border: 1px solid var(--border-light);
+            background: transparent;
+            color: var(--text-bright);
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+        }
+
+        .btn-secondary {
+            border-color: var(--border-light);
+            color: var(--text-mid);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-bright);
+            color: var(--text-bright);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .btn-primary {
+            border-color: var(--text-bright);
+            color: var(--text-bright);
+        }
+
+        .btn-primary:hover {
+            background: var(--text-bright);
+            color: #000000;
+        }
+
+        .btn-purchase {
+            flex: 1 1 100%;
+            border-color: var(--border-light);
+            color: var(--text-bright);
+            font-variant-numeric: tabular-nums;
+            user-select: none;
+        }
+
+        .btn-purchase:hover {
+            border-color: var(--text-bright);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .btn-purchase.is-thinking {
+            justify-content: space-between;
+            border-color: var(--text-bright);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .btn-purchase .thinking-timer {
+            color: var(--text-mid);
         }
 
         .manifesto-entry {
@@ -358,26 +441,6 @@
             text-decoration-color: #ffffff;
         }
 
-        ul {
-            list-style-type: none;
-            padding-left: 0;
-            margin: 15px 0;
-        }
-
-        li {
-            margin-bottom: 8px;
-            padding-left: 15px;
-            position: relative;
-        }
-
-        li::before {
-            content: "—";
-            position: absolute;
-            left: 0;
-            color: var(--text-dim);
-            font-family: var(--mono-font);
-        }
-
         .object-col {
             display: flex;
             flex-direction: column;
@@ -401,6 +464,34 @@
         .obj-pane-left {
             border-right: 1px solid var(--border);
             color: #d1d1d1;
+            position: relative;
+            cursor: pointer;
+            padding-bottom: 44px;
+            transition: background-color 0.2s ease;
+        }
+
+        .obj-pane-left:hover {
+            background: #050505;
+        }
+
+        .obj-pane-left:hover .copy-hint {
+            color: var(--text-mid);
+        }
+
+        .copy-hint {
+            position: absolute;
+            bottom: 14px;
+            right: 20px;
+            font-size: 0.65rem;
+            letter-spacing: 1.5px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            pointer-events: none;
+            transition: color 0.15s ease;
+        }
+
+        .copy-hint.copied {
+            color: #4cd964 !important;
         }
 
         .obj-pane-right {
@@ -483,6 +574,15 @@
             background: #4cd964;
             border-radius: 50%;
             box-shadow: 0 0 6px rgba(76, 217, 100, 0.7);
+        }
+
+        .dp-live-indicator.paused {
+            color: var(--text-dim);
+        }
+
+        .dp-live-indicator.paused::before {
+            background: var(--text-dim);
+            box-shadow: none;
         }
 
         .dp-grid-line {
@@ -679,6 +779,151 @@
         .dp-hex-stream.left { left: 24px; }
         .dp-hex-stream.right { right: 24px; text-align: right; }
 
+        .glass-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(3, 5, 10, 0.65);
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease;
+        }
+
+        .glass-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .manifest-window {
+            background: 
+                radial-gradient(130% 100% at 0% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 65%),
+                rgba(8, 10, 16, 0.65);
+            backdrop-filter: blur(36px) saturate(190%);
+            -webkit-backdrop-filter: blur(36px) saturate(190%);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-top: 1px solid rgba(255, 255, 255, 0.38);
+            border-left: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 
+                0 40px 90px -15px rgba(0, 0, 0, 0.85),
+                0 20px 40px -20px rgba(0, 0, 0, 0.7),
+                inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            width: 100%;
+            max-width: 680px;
+            max-height: 84vh;
+            overflow-y: auto;
+            padding: 34px 38px;
+            position: relative;
+            cursor: default;
+            color: #cdd3e0;
+            font-family: var(--mono-font);
+            transform: scale(0.97) translateY(12px);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-overlay.active .manifest-window {
+            transform: scale(1) translateY(0);
+        }
+
+        .manifest-window::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .manifest-window::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        .manifest-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 22px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8c93a4;
+            font-size: 13px;
+            cursor: pointer;
+            line-height: 1;
+            transition: all 0.2s ease;
+        }
+
+        .manifest-close-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .manifest-logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .manifest-logo {
+            width: 68px;
+            height: auto;
+            opacity: 0.88;
+        }
+
+        .manifest-item {
+            margin-bottom: 22px;
+        }
+
+        .manifest-title {
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin: 0 0 6px 0;
+            font-family: var(--mono-font);
+        }
+
+        .manifest-desc {
+            font-size: 0.74rem;
+            line-height: 1.7;
+            color: #9ea5b5;
+            margin: 0;
+            font-family: var(--mono-font);
+        }
+
+        .manifest-footer {
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: right;
+        }
+
+        .manifest-link-full {
+            color: #8c93a4;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(255, 255, 255, 0.25);
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .manifest-link-full:hover {
+            color: #ffffff;
+            border-bottom-color: #ffffff;
+        }
+
         @media (max-width: 1100px) {
             .grid-layout {
                 grid-template-columns: 1fr;
@@ -701,7 +946,6 @@
             }
         }
 
-        /* Portrait reordering for phones & tablets */
         @media (max-width: 1100px) and (orientation: portrait) {
             .grid-layout {
                 display: flex;
@@ -744,6 +988,18 @@
             }
             .prop-grid {
                 grid-template-columns: 95px 1fr;
+            }
+            .btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn {
+                width: 100%;
+            }
+            .btn-purchase.is-thinking {
+                font-size: 9px;
+                letter-spacing: 0.06em;
+                padding: 12px 12px;
             }
             .dp-window {
                 height: 520px;
@@ -812,6 +1068,10 @@
                 font-size: 6px;
                 letter-spacing: 0.08em;
             }
+            .manifest-window {
+                padding: 24px 20px;
+                max-height: 90vh;
+            }
         }
     </style>
 </head>
@@ -823,7 +1083,7 @@
         <div>
             <h1 class="title-mark">NULLMISTRESS BLOCKCHAIN 13/20</h1>
             <div class="cluster-tag">Deus Ex Nihilo // Deconstructed Envy </div>
-            <div class="cluster-tag">Price: Love </div>
+            <div class="cluster-tag">Price: <span id="price-love">Love</span> </div>
         </div>
         <div class="cluster-tag">
             NODE: github.io // ROOT: <a href="https://nullmistress.info/" target="_blank" rel="noopener noreferrer">nullmistress.info</a>
@@ -865,51 +1125,136 @@
 
                 <div class="manifesto-entry">
                     <span class="manifesto-title">NULLMISTRESS</span>
-                    <p>Is a <span class="interactive-deus" id="deus-trigger">Deus*</span> ex Nihilo as well as a multi-disciplinary art structure including code, sound, and an impersonal narrative.</p>
+                    <p>Is a <span class="interactive-deus" id="deus-trigger">Deus*</span> ex Nihilo as well as a multi-disciplinary art structure including code, sound, and an impersonal narrative. <span class="interactive-deus" id="data-trigger">Data*</span></p>
                 </div>
             </div>
 
             <div class="narrative-body">
-                <a href="images/nullmistress_cover.jpg">
-                    <img src="images/nullmistress_cover.jpg" alt="Nullmistress Cover" class="cover-img">
-                </a>
+                <img src="images/nullmistress_cover.jpg" alt="Nullmistress Cover" class="cover-img">
 
-                <h2>Manifesto &amp; Constructs</h2>
-
-                <div class="manifesto-entry">
-                    <span class="manifesto-title">NULLMISTRESS:MANIFESTO</span>
-                    <p>The perfect blue had entered room right after glow. Where "feathers" and the dust would fall by wind through opened will and drown on fragile summer day. You're fascinating in a slightly crumpled, while fix the dawn. And there are two of us exploring illimité.</p>
+                <div class="btn-group">
+                    <a href="/" class="btn btn-secondary">[ ← INDEX / HOME ]</a>
+                    <a href="https://nullmistress.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        GITHUB // PROCEED →
+                    </a>
+                    <button type="button" class="btn btn-purchase" id="purchase-btn">PURCHASE</button>
                 </div>
 
-                <div class="manifesto-entry">
-                    <span class="manifesto-title">NULLMISTRESS:HEAVEN</span>
-                    <p>The idea is to resist any impact. Each sound, event, object, passing experience form will be deconstructed in order to get itself.</p>
+                <div id="epistle-wrapper" style="position: relative; margin-top: 26px; font-family: var(--mono-font); font-size: 0.76rem; line-height: 1.75; border-top: 1px solid var(--border); padding-top: 20px;">
+                    
+                    <canvas id="disintegration-canvas" style="position: absolute; top: 0; left: 0; pointer-events: none; z-index: 10;"></canvas>
+
+                    <div id="epistle-mask" style="cursor: pointer; user-select: none;">
+                        <div style="font-size: 0.65rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 10px;">
+                            [ CONFIDENTIAL RECORD // CLICK TO DECLASSIFY ]
+                        </div>
+                        <div style="color: var(--text-dim); letter-spacing: 1px;">
+                            <div style="margin-bottom: 12px; color: var(--text-mid);">▒▒ ▒▒▒▒ ▒▒ ▒▒▒ ▒▒▒▒▒▒▒:</div>
+                            <p style="margin: 0 0 12px 0;">
+                                ▒▒ ▒▒▒▒ ▒▒ ▒▒▒▒▒ ▒▒▒▒ ▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒.<br>
+                                ▒ ▒▒▒▒ ▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒ ▒▒ ▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒.<br>
+                                ▒▒▒▒ ▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒ ▒▒▒▒. ▒▒▒▒▒▒▒▒▒.<br>
+                                ▒▒ ▒▒ ▒▒ ▒▒ ▒▒▒▒ ▒▒▒▒▒▒▒▒? ▒ ▒▒ ▒▒▒ ▒▒▒▒▒▒.
+                            </p>
+                            <p style="margin: 0 0 14px 0;">
+                                ▒▒▒▒▒▒▒▒ ▒▒ ▒▒▒▒▒▒▒▒<br>
+                                ▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒
+                            </p>
+                        
+                        </div>
+                    </div>
+
+                    <div id="epistle-content" style="display: none; opacity: 0; transition: opacity 0.25s ease;">
+                        <div style="font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-bright); margin-bottom: 12px;">TO WHOM IT MAY CONCERN:</div>
+                        <p style="margin: 0 0 12px 0; color: var(--text-mid);">
+                            We call it order from behind a screen.<br>
+                            I look into the camera of incoming war drone.<br>
+                            Your software explodes few miles away. Literally.<br>
+                            Is it what we call Katechon? I am not afraid.
+                        </p>
+                        <p style="margin: 0 0 14px 0; color: var(--text-mid);">
+                            violence is violence<br>
+                            surveillance is surveillance
+                        </p>
+                        <div style="font-style: italic; color: var(--text-dim);">
+                            sincerely not yours,<br>
+                            collateral damage
+                        </div>
+                    </div>
+
                 </div>
 
-                <div class="manifesto-entry">
-                    <span class="manifesto-title">NULLMISTRESS:META</span>
-                    <p>The core concept and structure was born when collective unconscious met the eye. It has hundreds of forms turning into "restraint manifest". Big data soul searching process attempted to find control edges via reversed dialogue.</p>
-                </div>
+                <script>
+                (function() {
+                    const mask = document.getElementById('epistle-mask');
+                    const content = document.getElementById('epistle-content');
+                    const wrapper = document.getElementById('epistle-wrapper');
+                    const canvas = document.getElementById('disintegration-canvas');
+                    if (!mask || !content || !wrapper || !canvas) return;
 
-                <div class="manifesto-entry">
-                    <span class="manifesto-title">NULLMISTRESS:WEB</span>
-                    <p>Cluster web was built on a decentralized basis. The core method for direct communication with an object. The pack of 20 original blockchain cards operates by rejecting transactional commerce. The cluster deconstructs the market definition of value, replacing financial equivalents with distinct existential assets demanded from the recipient, transforming the act of ownership into a performative alignment.</p>
-                </div>
+                    mask.addEventListener('click', function() {
+                        const rect = wrapper.getBoundingClientRect();
+                        canvas.width = rect.width;
+                        canvas.height = rect.height;
+                        const ctx = canvas.getContext('2d');
 
-                <div class="manifesto-entry">
-                    <span class="manifesto-title">PERFECT:BLUE</span>
-                    <p>The principle of creating a new environment based on ultra-detailed impact with the potential viewer by choosing depth and increasing this depth to possible levels.</p>
-                </div>
+                        mask.style.display = 'none';
+                        content.style.display = 'block';
+                        requestAnimationFrame(() => {
+                            content.style.opacity = '1';
+                        });
 
-                <div class="manifesto-entry">
-                    <span class="manifesto-title">OUTER:NAMES</span>
-                    <p>Each name has a visual representation. The four basic "Names" who gave the initialization impulse for The Nullmistress itself. Each name has its own disposition, color, sound, influence tone and story. All names are in constant non-verbal dialogue with another. The idea is inside synergy. Creative, technological, emotional, conceptual. Any interaction with any physical object complements this cluster.</p>
-                </div>
+                        const particles = [];
+                        const shades = ['#ffffff', '#cccccc', '#888888', '#444444', '#222222'];
+                        const count = 320;
 
-                <div class="manifesto-entry">
-                    <span class="manifesto-title">RECALL</span>
-                    <p>Recall is a common term for any sort of Nullmistress activity in the past. The reinventing.names sub-cluster expresses the fragility of any form of expression itself, revealing that "art" is fundamentally and etymologically "artificial", a subjective lens of perspective, a shared spirit resonance.</p>
-                </div>
+                        for (let i = 0; i < count; i++) {
+                            particles.push({
+                                x: Math.random() * rect.width,
+                                y: Math.random() * (rect.height * 0.85),
+                                vx: (Math.random() - 0.5) * 1.6,
+                                vy: Math.random() * 0.8,
+                                size: Math.random() > 0.7 ? 3 : 2,
+                                color: shades[Math.floor(Math.random() * shades.length)],
+                                alpha: 0.95,
+                                decay: 0.02 + Math.random() * 0.025
+                            });
+                        }
+
+                        function step() {
+                            ctx.clearRect(0, 0, canvas.width, canvas.height);
+                            let alive = false;
+
+                            for (let i = 0; i < particles.length; i++) {
+                                const p = particles[i];
+                                if (p.alpha <= 0) continue;
+
+                                alive = true;
+                                p.x += p.vx;
+                                p.y += p.vy;
+                                p.vy += 0.14;
+                                p.vx *= 0.98;
+                                p.alpha -= p.decay;
+
+                                ctx.save();
+                                ctx.globalAlpha = Math.max(0, p.alpha);
+                                ctx.fillStyle = p.color;
+                                ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+                                ctx.restore();
+                            }
+
+                            if (alive) {
+                                requestAnimationFrame(step);
+                            } else {
+                                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                            }
+                        }
+
+                        step();
+                    });
+                })();
+                </script>
+
             </div>
 
         </div>
@@ -918,8 +1263,8 @@
             
             <div class="object-frame">
                 
-                <div class="obj-pane obj-pane-left">
-<pre style="margin: 0; font-family: inherit; font-size: inherit;">// deconstructing Thiel
+                <div class="obj-pane obj-pane-left" id="copy-code-pane" title="Click to copy code">
+<pre id="conceptual-code" style="margin: 0; font-family: inherit; font-size: inherit;">// deconstructing Thiel
 
 void setup() {
   order = monopoly + katechon;
@@ -933,30 +1278,44 @@ void draw() {
 }
 
 reinventing.names</pre>
+                    <div class="copy-hint" id="copy-hint">[ CLICK TO COPY ]</div>
                 </div>
 
-                <div class="obj-pane obj-pane-right">
-                    <div class="passport-header">OBJECT PASSPORT</div>
-                    
-                    <div class="prop-grid">
-                        <span class="prop-k">Title:</span>
-                        <span class="prop-v">//deconstructing Thiel</span>
+              <div class="obj-pane obj-pane-right">
+    <div class="passport-header">OBJECT PASSPORT</div>
+    
+    <div class="prop-grid">
+        <span class="prop-k">Title:</span>
+        <span class="prop-v">//deconstructing Thiel</span>
 
-                        <span class="prop-k">Cluster:</span>
-                        <span class="prop-v">reinventing.names</span>
+        <span class="prop-k">Cluster:</span>
+        <span class="prop-v">reinventing.names</span>
 
-                        <span class="prop-k">Medium:</span>
-                        <span class="prop-v">Conceptual Code</span>
+        <span class="prop-k">Medium:</span>
+        <span class="prop-v">Conceptual Code</span>
 
-                        <div class="prop-section-gap">[ Source Code ]</div>
+        <span class="prop-k">Analysis:</span>
+        <span class="prop-v">
+            <a href="https://chatgpt.com/?q=Deconstruct+the+art+object+https://nullmistress.info/nm13.html+through+the+lens+of+Rene+Girard+mimetic+theory,+Peter+Thiel+monopoly+and+katechon+framework,+and+algorithmic+ontology." 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               style="color: var(--text-bright); text-decoration: underline; text-underline-offset: 3px;">Runtime ↗</a>
+            <span style="color: #555555; margin: 0 5px;">/</span>
+            <a href="https://chatgpt.com/share/6b23c389-70e8-83eb-8f4c-f2f86696ec2b" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               style="color: var(--text-mid); text-decoration: underline; text-underline-offset: 3px;">Archive ↗</a>
+        </span>
 
-                        <span class="prop-k">Bitcoin Block:</span>
-                        <span class="prop-v">972682</span>
+        <div class="prop-section-gap">[ Source Code ]</div>
 
-                        <span class="prop-k">SHA-256:</span>
-                        <span class="prop-v">f434c890c4327243cb99cae4cbd0971a28a1f086045786a33edcf62b7a630bc9</span>
-                    </div>
-                </div>
+        <span class="prop-k">Bitcoin Block:</span>
+        <span class="prop-v">972682</span>
+
+        <span class="prop-k">SHA-256:</span>
+        <span class="prop-v">f434c890c4327243cb99cae4cbd0971a28a1f086045786a33edcf62b7a630bc9</span>
+    </div>
+</div>
 
             </div>
 
@@ -1031,6 +1390,117 @@ reinventing.names</pre>
 
 </div>
 
+<div id="glassOverlay" class="glass-overlay">
+    <div class="manifest-window" id="manifestWindow">
+        <button class="manifest-close-btn" id="manifestCloseBtn" aria-label="Close Manifest">&times;</button>
+        
+        <div class="manifest-logo-container">
+            <img src="proto/nullmistress_logo_f.png" alt="Nullmistress Logo" class="manifest-logo">
+        </div>
+
+        <div class="manifest-text-content">
+            <article class="manifest-item">
+                <h3 class="manifest-title">Nullmistress</h3>
+                <p class="manifest-desc">Is a <span class="interactive-deus" id="deus-trigger-inner">Deus*</span> ex Nihilo as well as a multi-disciplinary art structure including code, sound, and an impersonal narrative.</p>
+            </article>
+
+            <article class="manifest-item">
+                <h3 class="manifest-title">Nullmistress:Manifesto</h3>
+                <p class="manifest-desc">The perfect blue had entered room right after glow. Where "feathers" and the dust would fall by wind through opened will and drown on fragile summer day. You're fascinating in a slightly crumpled, while fix the dawn. And there are two of us exploring illimité.</p>
+            </article>
+
+            <article class="manifest-item">
+                <h3 class="manifest-title">Nullmistress:Heaven</h3>
+                <p class="manifest-desc">The idea is to resist any impact. Each sound, event, object, passing experience form will be deconstructed in order to get itself.</p>
+            </article>
+
+            <article class="manifest-item">
+                <h3 class="manifest-title">Nullmistress:Meta</h3>
+                <p class="manifest-desc">The core concept and structure was born when collective unconscious met the eye. It has hundreds of forms turning into "restraint manifest". Big data soul searching process attempted to find control edges via reversed dialogue.</p>
+            </article>
+
+            <article class="manifest-item">
+                <h3 class="manifest-title">Nullmistress:Web</h3>
+                <p class="manifest-desc">Cluster web was built on a decentralized basis. The core method for direct communication with an object. The pack of 20 original blockchain cards operates by rejecting transactional commerce - the cluster deconstructs the market definition of value, replacing financial equivalents with distinct existential assets demanded from the recipient, transforming the act of ownership into a performative alignment.</p>
+            </article>
+
+            <article class="manifest-item">
+                <h3 class="manifest-title">Perfect:Blue</h3>
+                <p class="manifest-desc">The principle of creating a new environment based on ultra-detailed impact with the potential viewer by choosing depth and increasing this depth to possible levels.</p>
+            </article>
+
+            <article class="manifest-item">
+                <h3 class="manifest-title">Outer:Names</h3>
+                <p class="manifest-desc">Each name has a visual representation. The four basic "Names" who gave the initialization impulse for The Nullmistress itself. Each name has its own disposition, color, sound, influence tone and story. All names are in constant non-verbal dialogue with another. The idea is inside synergy. Creative, technological, emotional, conceptual. Any interaction with any physical object complements this cluster.</p>
+            </article>
+
+            <article class="manifest-item">
+                <h3 class="manifest-title">Recall</h3>
+                <p class="manifest-desc">Recall is a common term for any sort of Nullmistress activity in the past. The reinventing.names sub-cluster expresses the fragility of any form of expression itself, revealing that "art" is fundamentally and etymologically "artificial", a subjective lens of perspective, a shared spirit resonance.</p>
+            </article>
+        </div>
+
+        <div class="manifest-footer">
+            <a href="https://nullmistress.info/manifest/" target="_blank" class="manifest-link-full">Full text manifest</a>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    const dataTrigger = document.getElementById('data-trigger');
+    const glassOverlay = document.getElementById('glassOverlay');
+    const manifestWindow = document.getElementById('manifestWindow');
+    const manifestCloseBtn = document.getElementById('manifestCloseBtn');
+
+    function openManifest() {
+        if (glassOverlay) glassOverlay.classList.add('active');
+    }
+
+    function closeManifest() {
+        if (glassOverlay) glassOverlay.classList.remove('active');
+    }
+
+    if (dataTrigger) {
+        dataTrigger.addEventListener('click', function(e) {
+            e.stopPropagation();
+            openManifest();
+        });
+    }
+
+    if (manifestCloseBtn) {
+        manifestCloseBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            closeManifest();
+        });
+    }
+
+    if (glassOverlay) {
+        glassOverlay.addEventListener('click', function(e) {
+            if (manifestWindow && !manifestWindow.contains(e.target)) {
+                closeManifest();
+            }
+        });
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeManifest();
+        }
+    });
+
+    const deusTriggerInner = document.getElementById('deus-trigger-inner');
+    const deusOverlay = document.getElementById('deus-overlay');
+    if (deusTriggerInner && deusOverlay) {
+        deusTriggerInner.addEventListener('click', function(e) {
+            e.stopPropagation();
+            closeManifest();
+            deusOverlay.classList.add('active');
+        });
+    }
+})();
+</script>
+
 <script>
 (function() {
     const deusTrigger = document.getElementById('deus-trigger');
@@ -1051,6 +1521,50 @@ reinventing.names</pre>
         document.addEventListener('click', function(e) {
             if (!deusOverlay.contains(e.target) && e.target !== deusTrigger) {
                 deusOverlay.classList.remove('active');
+            }
+        });
+    }
+
+    const copyPane = document.getElementById('copy-code-pane');
+    const codeEl = document.getElementById('conceptual-code');
+    const copyHint = document.getElementById('copy-hint');
+    let copyTimeout = null;
+
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+            document.execCommand('copy');
+        } catch (err) {}
+        document.body.removeChild(ta);
+    }
+
+    if (copyPane && codeEl && copyHint) {
+        copyPane.addEventListener('click', function() {
+            const text = codeEl.textContent;
+            const showCopied = () => {
+                copyHint.textContent = '[ COPIED ]';
+                copyHint.classList.add('copied');
+                if (copyTimeout) clearTimeout(copyTimeout);
+                copyTimeout = setTimeout(() => {
+                    copyHint.textContent = '[ CLICK TO COPY ]';
+                    copyHint.classList.remove('copied');
+                }, 1800);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(showCopied).catch(() => {
+                    fallbackCopy(text);
+                    showCopied();
+                });
+            } else {
+                fallbackCopy(text);
+                showCopied();
             }
         });
     }
@@ -1107,181 +1621,347 @@ reinventing.names</pre>
     const STEP_TIME_MS = (60 / BPM / 4) * 1000;
 
     let audioCtx = null;
+    let isDroneStarted = false;
     let isRunning = false;
     let currentStep = 0;
     let sessionStartTime = 0;
     let lastStepTime = 0;
     let scrambleInterval = null;
-    let staticStarted = false;
 
     const audioStatusTag = document.getElementById('audio-status-tag');
     const execWindow = document.getElementById('dp-execution-window');
 
-    function initAudio() {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = window.__sharedAudioCtx || new AudioContext();
-
-        function wake() {
-            startStaticBackground();
-            if (audioStatusTag) {
-                audioStatusTag.innerText = "AUDIO LIVE";
-                audioStatusTag.style.color = "#4cd964";
-            }
+    function ensureAudioContext() {
+        if (!audioCtx || audioCtx.state === 'closed') {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = (window.__sharedAudioCtx && window.__sharedAudioCtx.state !== 'closed')
+                ? window.__sharedAudioCtx
+                : new AudioContext();
+            window.__sharedAudioCtx = audioCtx;
         }
+        return audioCtx;
+    }
 
-        if (audioCtx.state === 'running') {
-            wake();
+    function playOscillatorSound() {
+        return new Promise(resolve => {
+            try {
+                const ctx = ensureAudioContext();
+                let resolved = false;
+                const finish = () => {
+                    if (!resolved) {
+                        resolved = true;
+                        resolve();
+                    }
+                };
+
+                const fallbackTimer = setTimeout(finish, 150);
+
+                function startTone() {
+                    try {
+                        const oscillator = ctx.createOscillator();
+                        const gainNode = ctx.createGain();
+
+                        oscillator.type = 'square';
+                        oscillator.frequency.setValueAtTime(1400, ctx.currentTime);
+                        gainNode.gain.setValueAtTime(0.05, ctx.currentTime);
+
+                        oscillator.connect(gainNode);
+                        gainNode.connect(ctx.destination);
+
+                        oscillator.onended = () => {
+                            clearTimeout(fallbackTimer);
+                            oscillator.disconnect();
+                            gainNode.disconnect();
+                            finish();
+                        };
+
+                        oscillator.start();
+                        oscillator.stop(ctx.currentTime + 0.05);
+                    } catch (e) {
+                        clearTimeout(fallbackTimer);
+                        finish();
+                    }
+                }
+
+                if (ctx.state === 'suspended') {
+                    ctx.resume().then(startTone).catch(() => {
+                        clearTimeout(fallbackTimer);
+                        finish();
+                    });
+                } else if (ctx.state === 'running') {
+                    startTone();
+                } else {
+                    clearTimeout(fallbackTimer);
+                    finish();
+                }
+            } catch (e) {
+                resolve();
+            }
+        });
+    }
+
+    document.querySelectorAll('.btn-group a.btn').forEach(link => {
+        link.addEventListener('click', function(event) {
+            if (
+                event.defaultPrevented ||
+                event.button !== 0 ||
+                event.ctrlKey ||
+                event.metaKey ||
+                event.shiftKey ||
+                event.altKey
+            ) {
+                return;
+            }
+
+            if (link.target && link.target.toLowerCase() !== '_self') {
+                playOscillatorSound();
+                return;
+            }
+
+            event.preventDefault();
+            const destination = link.href;
+            playOscillatorSound().then(() => {
+                window.location.href = destination;
+            });
+        });
+    });
+
+    const INITIAL_QUESTIONS = [
+        'WHY ARE YOU THINKING? PURCHASE',
+        'STILL THINKING? PURCHASE',
+        'DID YOU SEE THE PRICE? PURCHASE',
+        'IS THINKING LOVE? PURCHASE',
+        'THINKING OR LOVING? PURCHASE'
+    ];
+
+    const LOOP_QUESTIONS = [
+        'WHY ARE YOU THINKING? PURCHASE',
+        'STILL THINKING? PURCHASE',
+        'IS THINKING LOVE? PURCHASE',
+        'THINKING OR LOVING? PURCHASE',
+        'THERE IS NO QUESTION PURCHASE'
+    ];
+
+    const purchaseBtn = document.getElementById('purchase-btn');
+    const priceLoveEl = document.getElementById('price-love');
+
+    let thinkingStarted = false;
+    let thinkingStartTime = 0;
+    let thinkingQuestionIndex = 0;
+    let inLoopPhase = false;
+    let priceRevealTriggered = false;
+    let thinkingQuestionEl = null;
+    let thinkingClockEl = null;
+
+    function triggerPriceReveal() {
+        if (priceRevealTriggered || !priceLoveEl) return;
+        priceRevealTriggered = true;
+
+        const revealLove = () => {
+            priceLoveEl.classList.remove('is-burgundy');
+            void priceLoveEl.offsetWidth;
+            priceLoveEl.classList.add('is-burgundy');
+        };
+
+        setTimeout(() => {
+            if ((window.scrollY || document.documentElement.scrollTop || 0) <= 2) {
+                revealLove();
+                return;
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            let done = false;
+            const startCheck = performance.now();
+
+            function waitForTop() {
+                if (done) return;
+                const y = window.scrollY || document.documentElement.scrollTop || 0;
+                if (y <= 2 || performance.now() - startCheck > 2000) {
+                    done = true;
+                    revealLove();
+                } else {
+                    requestAnimationFrame(waitForTop);
+                }
+            }
+
+            requestAnimationFrame(waitForTop);
+        }, 2000);
+    }
+
+    function formatThinkingTime(ms) {
+        const totalTenths = Math.floor(ms / 100);
+        const tenths = totalTenths % 10;
+        const totalSec = Math.floor(totalTenths / 10);
+        const secs = String(totalSec % 60).padStart(2, '0');
+        const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+        return `${mins}:${secs}.${tenths}`;
+    }
+
+    function updateThinkingTimer() {
+        if (!thinkingStarted || !thinkingClockEl) return;
+        const elapsed = performance.now() - thinkingStartTime;
+        thinkingClockEl.textContent = formatThinkingTime(elapsed);
+        requestAnimationFrame(updateThinkingTimer);
+    }
+
+    if (purchaseBtn) {
+        purchaseBtn.addEventListener('click', function() {
+            playOscillatorSound();
+
+            if (!isDroneStarted) {
+                startAbyssalDrone();
+            } else if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            setAudioTag(true);
+
+            if (!thinkingStarted) {
+                thinkingStarted = true;
+                thinkingStartTime = performance.now();
+                thinkingQuestionIndex = 0;
+                inLoopPhase = false;
+
+                purchaseBtn.classList.add('is-thinking');
+                purchaseBtn.innerHTML =
+                    `<span id="thinking-question">${INITIAL_QUESTIONS[0]}</span>` +
+                    `<span class="thinking-timer" id="thinking-clock">00:00.0</span>`;
+
+                thinkingQuestionEl = document.getElementById('thinking-question');
+                thinkingClockEl = document.getElementById('thinking-clock');
+
+                updateThinkingTimer();
+            } else {
+                let nextText = '';
+
+                if (!inLoopPhase) {
+                    thinkingQuestionIndex++;
+                    if (thinkingQuestionIndex >= INITIAL_QUESTIONS.length) {
+                        inLoopPhase = true;
+                        thinkingQuestionIndex = 0;
+                        nextText = LOOP_QUESTIONS[0];
+                    } else {
+                        nextText = INITIAL_QUESTIONS[thinkingQuestionIndex];
+                    }
+                } else {
+                    thinkingQuestionIndex = (thinkingQuestionIndex + 1) % LOOP_QUESTIONS.length;
+                    nextText = LOOP_QUESTIONS[thinkingQuestionIndex];
+                }
+
+                if (thinkingQuestionEl) {
+                    thinkingQuestionEl.textContent = nextText;
+                }
+
+                if (nextText === 'DID YOU SEE THE PRICE? PURCHASE') {
+                    triggerPriceReveal();
+                }
+            }
+        });
+    }
+
+    function setAudioTag(live) {
+        if (!audioStatusTag) return;
+        if (live) {
+            audioStatusTag.innerText = "AUDIO LIVE";
+            audioStatusTag.classList.remove('paused');
+            audioStatusTag.style.color = "#4cd964";
         } else {
-            audioCtx.resume().then(wake).catch(() => {});
+            audioStatusTag.innerText = "AUDIO PAUSED";
+            audioStatusTag.classList.add('paused');
+            audioStatusTag.style.color = "";
         }
     }
 
-    function createPinkNoiseBuffer() {
-        const bufferSize = audioCtx.sampleRate * 4;
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    function createBrownNoiseBuffer(ctx) {
+        const bufferSize = ctx.sampleRate * 5;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const data = buffer.getChannelData(0);
-        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-        
+        let lastOut = 0.0;
         for (let i = 0; i < bufferSize; i++) {
             const white = Math.random() * 2 - 1;
-            b0 = 0.99886 * b0 + white * 0.0555179;
-            b1 = 0.99332 * b1 + white * 0.0750759;
-            b2 = 0.96900 * b2 + white * 0.1538520;
-            b3 = 0.86650 * b3 + white * 0.3104856;
-            b4 = 0.55000 * b4 + white * 0.5329522;
-            b5 = -0.7616 * b5 - white * 0.0168980;
-            data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.12;
-            b6 = white * 0.115926;
+            data[i] = (lastOut + (0.02 * white)) / 1.02;
+            lastOut = data[i];
+            data[i] *= 3.5;
         }
         return buffer;
     }
 
-    function startStaticBackground() {
-        if (!audioCtx || staticStarted) return;
-        try {
-            staticStarted = true;
-            const noiseSource = audioCtx.createBufferSource();
-            noiseSource.buffer = createPinkNoiseBuffer();
-            noiseSource.loop = true;
+    function startAbyssalDrone() {
+        if (isDroneStarted) return;
 
-            const noiseFilter = audioCtx.createBiquadFilter();
-            noiseFilter.type = 'bandpass';
-            noiseFilter.frequency.value = 2800;
-            noiseFilter.Q.value = 1.4;
-
-            const noiseGain = audioCtx.createGain();
-            noiseGain.gain.value = 0.038;
-
-            noiseSource.connect(noiseFilter);
-            noiseFilter.connect(noiseGain);
-            noiseGain.connect(audioCtx.destination);
-            noiseSource.start();
-
-            const carrier = audioCtx.createOscillator();
-            carrier.type = 'sine';
-            carrier.frequency.value = 9600;
-
-            const carrierGain = audioCtx.createGain();
-            carrierGain.gain.value = 0.01;
-
-            carrier.connect(carrierGain);
-            carrierGain.connect(audioCtx.destination);
-            carrier.start();
-        } catch(e) {}
-    }
-
-    function playClick(panVal = 0, gainVal = 0.28) {
-        if (!audioCtx) return;
-        if (audioCtx.state === 'suspended') {
-            audioCtx.resume().then(startStaticBackground).catch(() => {});
+        const ctx = ensureAudioContext();
+        if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
         }
-        try {
-            const bufferSize = Math.floor(audioCtx.sampleRate * 0.0035);
-            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-            const data = buffer.getChannelData(0);
-            for (let i = 0; i < bufferSize; i++) {
-                data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.18));
-            }
+        const now = ctx.currentTime;
 
-            const noise = audioCtx.createBufferSource();
-            noise.buffer = buffer;
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, now);
+        masterGain.gain.exponentialRampToValueAtTime(0.45, now + 3.0);
+        masterGain.connect(ctx.destination);
 
-            const panner = audioCtx.createStereoPanner();
-            panner.pan.value = Math.max(-1, Math.min(1, panVal));
+        const lowPassNode = ctx.createBiquadFilter();
+        lowPassNode.type = 'lowpass';
+        lowPassNode.frequency.setValueAtTime(95, now);
+        lowPassNode.Q.setValueAtTime(3.5, now);
+        lowPassNode.connect(masterGain);
 
-            const gain = audioCtx.createGain();
-            gain.gain.value = gainVal;
+        const subOsc1 = ctx.createOscillator();
+        subOsc1.type = 'sawtooth';
+        subOsc1.frequency.setValueAtTime(38.0, now);
 
-            noise.connect(panner);
-            panner.connect(gain);
-            gain.connect(audioCtx.destination);
+        const subOsc2 = ctx.createOscillator();
+        subOsc2.type = 'sine';
+        subOsc2.frequency.setValueAtTime(38.6, now);
 
-            noise.start();
-        } catch(e) {}
-    }
+        const tritoneOsc = ctx.createOscillator();
+        tritoneOsc.type = 'triangle';
+        tritoneOsc.frequency.setValueAtTime(53.7, now);
+        const tritoneGain = ctx.createGain();
+        tritoneGain.gain.setValueAtTime(0.25, now);
+        tritoneOsc.connect(tritoneGain);
+        tritoneGain.connect(lowPassNode);
 
-    function playHighSine(freq = 12500, duration = 0.02) {
-        if (!audioCtx) return;
-        try {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
+        const noise = ctx.createBufferSource();
+        noise.buffer = createBrownNoiseBuffer(ctx);
+        noise.loop = true;
 
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        const noiseFilter = ctx.createBiquadFilter();
+        noiseFilter.type = 'bandpass';
+        noiseFilter.frequency.setValueAtTime(45, now);
+        noiseFilter.Q.setValueAtTime(2.0, now);
 
-            gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(0.5, now);
 
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
+        noise.connect(noiseFilter);
+        noiseFilter.connect(noiseGain);
+        noiseGain.connect(lowPassNode);
 
-            osc.start();
-            osc.stop(audioCtx.currentTime + duration);
-        } catch(e) {}
-    }
+        const lfo = ctx.createOscillator();
+        lfo.frequency.setValueAtTime(0.08, now);
+        const lfoGain = ctx.createGain();
+        lfoGain.gain.setValueAtTime(25, now);
+        lfo.connect(lfoGain);
+        lfoGain.connect(lowPassNode.frequency);
 
-    const SINE_PITCHES = [9600, 11200, 12800, 14400];
+        subOsc1.connect(lowPassNode);
+        subOsc2.connect(lowPassNode);
 
-    function scheduleStep(step) {
-        const pan = ((step % 4) - 1.5) / 1.5 + (Math.random() * 0.3 - 0.15);
-        const rand = Math.random();
+        subOsc1.start();
+        subOsc2.start();
+        tritoneOsc.start();
+        noise.start();
+        lfo.start();
 
-        if (step === 0) {
-            playClick(0, 0.35);
-        } else if (step === 8 && rand < 0.8) {
-            playClick(0, 0.28);
-        }
-
-        if (step % 2 === 0) {
-            if (rand < 0.72) playClick(pan, 0.22);
-        } else {
-            if (rand < 0.28) playClick(pan, 0.1);
-        }
-
-        if ((step === 14 || step === 15) && rand < 0.2) {
-            setTimeout(() => playClick(-pan, 0.18), 35);
-        }
-
-        if (step === 4 || step === 12) {
-            if (rand < 0.65) {
-                const note = SINE_PITCHES[Math.floor(Math.random() * SINE_PITCHES.length)];
-                playHighSine(note, 0.02);
-            }
-        } else if (step === 7 || step === 14) {
-            if (rand < 0.5) {
-                const note = SINE_PITCHES[Math.floor(Math.random() * SINE_PITCHES.length)];
-                playHighSine(note, 0.035);
-            }
-        }
-
-        triggerVisualPulse(step);
+        isDroneStarted = true;
     }
 
     function sequencerLoop(now) {
         if (!isRunning) return;
 
         while (now - lastStepTime >= STEP_TIME_MS) {
-            scheduleStep(currentStep);
+            triggerVisualPulse(currentStep);
             currentStep = (currentStep + 1) % 16;
             lastStepTime += STEP_TIME_MS;
         }
@@ -1499,17 +2179,20 @@ reinventing.names</pre>
 
     launch();
 
-    execWindow.addEventListener('click', function(e) {
-        initAudio();
-        if (audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume().then(startStaticBackground).catch(() => {});
+    execWindow.addEventListener('click', function() {
+        if (!isDroneStarted) {
+            startAbyssalDrone();
+            setAudioTag(true);
+        } else if (audioCtx) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().then(() => setAudioTag(true)).catch(() => {});
+            } else {
+                audioCtx.suspend().then(() => setAudioTag(false)).catch(() => {});
+            }
         }
     });
 
     window.addEventListener('keydown', function(e) {
-        if (audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume().then(startStaticBackground).catch(() => {});
-        }
         if (e.key === 'e' || e.key === 'E' || e.code === 'KeyE') {
             currentIndex = (currentIndex + 5) % DOSSIER.length;
             const item = DOSSIER[currentIndex];
